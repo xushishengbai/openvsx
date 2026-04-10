@@ -100,7 +100,7 @@ public class RateLimitService {
         var customer = identity.customer() != null ? identity.customer() : anonymousCustomer;
         return configurationByCustomer.computeIfAbsent(
                 customer,
-                (_) -> new BucketConfigurationWrapper(createBucketConfiguration(identity))
+                (customer1) -> new BucketConfigurationWrapper(createBucketConfiguration(identity))
         ).configuration;
     }
 
@@ -137,9 +137,15 @@ public class RateLimitService {
     private Bandwidth getBandWidth(Tier tier) {
         var fillStage = Bandwidth.builder().capacity(tier.getCapacity());
 
-        var buildStage = switch (tier.getRefillStrategy()) {
-            case RefillStrategy.GREEDY -> fillStage.refillGreedy(tier.getCapacity(), tier.getDuration());
-            case RefillStrategy.INTERVAL -> fillStage.refillIntervally(tier.getCapacity(), tier.getDuration());
+        var strategy = tier.getRefillStrategy();
+        if (strategy == null) {
+            // 默认回退策略，或根据业务需求抛出异常
+            strategy = RefillStrategy.GREEDY;
+        }
+
+        var buildStage = switch (strategy) {
+            case GREEDY -> fillStage.refillGreedy(tier.getCapacity(), tier.getDuration());
+            case INTERVAL -> fillStage.refillIntervally(tier.getCapacity(), tier.getDuration());
         };
 
         return buildStage.build();

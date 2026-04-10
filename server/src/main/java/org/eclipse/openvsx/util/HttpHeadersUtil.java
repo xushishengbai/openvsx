@@ -22,7 +22,7 @@ public class HttpHeadersUtil {
                 var header = it.nextElement();
                 headers.add(header, request.getHeader(header));
             }
-        } catch (IllegalStateException _) {}
+        } catch (IllegalStateException ignore) {}
         headers.remove(HttpHeaders.HOST);
         headers.remove(HttpHeaders.CONTENT_LENGTH);
         return headers;

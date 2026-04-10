@@ -54,7 +54,7 @@ import static org.springframework.data.web.config.EnableSpringDataWebSupport.Pag
 @EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO)
 public class RegistryApplication {
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
         SpringApplication.run(RegistryApplication.class, args);
     }
 

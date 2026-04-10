@@ -77,6 +77,53 @@ public interface ISearchService {
     ) {
         private static final Pattern PUBLISHER_PATTERN = Pattern.compile("^@?publisher:| @?publisher:");
 
+
+
+
+        // 为了符合 JDK 17 构造函数要求，将逻辑提取到静态方法或重组
+        // 或者使用一个私有构造函数配合逻辑处理。
+        // 下面是一个更简洁的重构方式，避免重复解析：
+
+        private static class ParsedQuery {
+            String query;
+            String namespace;
+            int size;
+            ParsedQuery(String query, String namespace, int size) {
+                this.query = query;
+                this.namespace = namespace;
+                this.size = size;
+            }
+        }
+
+        private static ParsedQuery preProcess(String queryString, int requestedSize) {
+            String namespace = null;
+            if (queryString != null) {
+                var matcher = PUBLISHER_PATTERN.matcher(queryString);
+                var results = matcher.results().toList();
+                if (results.size() > 1) {
+                    requestedSize = 0;
+                } else if (!results.isEmpty()) {
+                    var first = results.get(0); // 修复 getFirst() -> get(0)
+                    int publisherStartIndex = first.start();
+                    int publisherEndIndex = queryString.indexOf(' ', first.end());
+                    if (publisherEndIndex == -1) {
+                        publisherEndIndex = queryString.length();
+                    }
+                    namespace = queryString.substring(first.end(), publisherEndIndex);
+                    var newQuery = "";
+                    if (publisherStartIndex > 0) {
+                        newQuery += queryString.substring(0, publisherStartIndex);
+                    }
+                    if (publisherEndIndex < queryString.length()) {
+                        newQuery += queryString.substring(publisherEndIndex);
+                    }
+                    queryString = newQuery.trim();
+                }
+            }
+            return new ParsedQuery(queryString, namespace, requestedSize);
+        }
+
+        // 修改后的构造函数
         public Options(
                 String queryString,
                 String category,
@@ -88,44 +135,11 @@ public interface ISearchService {
                 boolean includeAllVersions,
                 String[] namespacesToExclude
         ) {
-            String namespace = null;
-            if(queryString != null) {
-                var matcher =  PUBLISHER_PATTERN.matcher(queryString);
-                var results = matcher.results().toList();
-                if(results.size() > 1) {
-                    requestedSize = 0;
-                } else if(!results.isEmpty()) {
-                    var first = results.getFirst();
-                    var publisherStartIndex = first.start();
-                    var publisherEndIndex = queryString.indexOf(' ', first.end());
-                    if(publisherEndIndex == -1) {
-                        publisherEndIndex = queryString.length();
-                    }
-                    namespace = queryString.substring(first.end(), publisherEndIndex);
-                    var newQuery = "";
-                    if(publisherStartIndex > 0) {
-                        newQuery += queryString.substring(0, publisherStartIndex);
-                    }
-                    if(publisherEndIndex < queryString.length()) {
-                        newQuery += queryString.substring(publisherEndIndex);
-                    }
+            this(preProcess(queryString, requestedSize), category, targetPlatform, requestedOffset, sortOrder, sortBy, includeAllVersions, namespacesToExclude);
+        }
 
-                    queryString = newQuery.trim();
-                }
-            }
-
-            this(
-                    queryString,
-                    category,
-                    targetPlatform,
-                    requestedSize,
-                    requestedOffset,
-                    sortOrder,
-                    sortBy,
-                    includeAllVersions,
-                    namespacesToExclude,
-                    namespace
-            );
+        private Options(ParsedQuery parsed, String category, String targetPlatform, int requestedOffset, String sortOrder, String sortBy, boolean includeAllVersions, String[] namespacesToExclude) {
+            this(parsed.query, category, targetPlatform, parsed.size, requestedOffset, sortOrder, sortBy, includeAllVersions, namespacesToExclude, parsed.namespace);
         }
 
 

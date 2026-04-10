@@ -224,11 +224,10 @@ public class ScannerInvocationHandler implements JobRequestHandler<ScannerInvoca
         // Update job status based on invocation result
         // For sync scanners: status -> COMPLETE, save threats
         // For async scanners: status -> SUBMITTED, store external job ID
-        switch (invocation) {
-            case Scanner.Invocation.Completed c -> 
-                handleCompletedScan(job, c, scanner, scannerType, extensionVersionId);
-            case Scanner.Invocation.Submitted s -> 
-                handleSubmittedScan(job, s, scanner, scannerType, extensionVersionId);
+        if (invocation instanceof Scanner.Invocation.Completed c) {
+            handleCompletedScan(job, c, scanner, scannerType, extensionVersionId);
+        } else if (invocation instanceof Scanner.Invocation.Submitted s) {
+            handleSubmittedScan(job, s, scanner, scannerType, extensionVersionId);
         }
         
         scanJobRepository.save(job);

@@ -205,7 +205,7 @@ public class AdminAPI {
                     var period = Period.parse(periodString);
                     var now = TimeUtil.getCurrentUTC();
                     logsPage = repositories.findPersistedLogsAfterPaginated(now.minus(period), pageable);
-                } catch (DateTimeParseException _) {
+                } catch (DateTimeParseException ignore) {
                     throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid period");
                 }
             }

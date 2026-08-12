@@ -100,7 +100,8 @@ public class AccessTokenConfig {
     }
 
     public boolean isTokenExpiryEnabled() {
-        return this.expiration.isPositive();
+        return this.expiration != null && this.expiration.toNanos() > 0;
+
     }
 
     public @Nonnull Duration getExpiration() {
@@ -108,7 +109,8 @@ public class AccessTokenConfig {
     }
 
     public boolean isTokenExpiryNotificationEnabled() {
-        return this.notification.isPositive();
+        return this.notification != null && this.notification.toNanos() > 0;
+
     }
 
     public @Nonnull Duration getNotification() {

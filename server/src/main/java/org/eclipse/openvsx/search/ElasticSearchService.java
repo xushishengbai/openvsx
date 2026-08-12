@@ -294,7 +294,7 @@ public class ElasticSearchService implements ISearchService {
         if (options.requestedOffset() % options.requestedSize() > 0) {
             // size is not exact multiple of offset; this means we need to get two pages
             // e.g. when offset is 20 and size is 50, you want results 20 to 70 which span pages 0 and 1 of a 50 item page
-            pages.add(pages.getFirst().next());
+            pages.add(pages.get(0).next());
         }
 
         var searchHitsList = new ArrayList<SearchHits<ExtensionSearch>>(pages.size());

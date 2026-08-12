@@ -161,7 +161,7 @@ public class EclipseProfile {
                     var list = p.getCodec().readValue(p, TYPE_LIST_AGREEMENT);
                     var result = new PublisherAgreements();
                     if (!list.isEmpty())
-                        result.openVsx = list.getFirst();
+                        result.openVsx = list.get(0);
                     return result;
                 }
                 return p.getCodec().readValue(p, PublisherAgreements.class);

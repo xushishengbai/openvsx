@@ -313,7 +313,7 @@ public class EclipseService {
                 if (profileList.isEmpty()) {
                     throw new ErrorResultException("No Eclipse user profile available.", HttpStatus.INTERNAL_SERVER_ERROR);
                 }
-                return profileList.getFirst();
+                return profileList.get(0);
             } else {
                 return objectMapper.readValue(json, EclipseProfile.class);
             }
@@ -429,7 +429,7 @@ public class EclipseService {
                 if (profileList.isEmpty()) {
                     throw new ErrorResultException("No publisher agreement available.", HttpStatus.INTERNAL_SERVER_ERROR);
                 }
-                agreementResponse = profileList.getFirst();
+                agreementResponse = profileList.get(0);
             } else {
                 agreementResponse = objectMapper.readValue(json, PublisherAgreementResponse.class);
             }

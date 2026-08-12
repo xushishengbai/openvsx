@@ -111,7 +111,7 @@ public class HttpResponseExtractor {
 
     private JsonNode pickFirst(JsonNode root, String jsonPath) {
         List<JsonNode> nodes = evaluateJsonPath(root, jsonPath);
-        return nodes.isEmpty() ? null : nodes.getFirst();
+        return nodes.isEmpty() ? null : nodes.get(0);
     }
 
     private List<JsonNode> evaluateJsonPath(JsonNode node, String jsonPath) {

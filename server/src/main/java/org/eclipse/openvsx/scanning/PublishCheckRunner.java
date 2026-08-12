@@ -244,12 +244,12 @@ public class PublishCheckRunner{
             
             var requiredErrors = getRequiredErrors();
             if (requiredErrors.isEmpty()) {
-                var error = errors.getFirst();
+                var error = errors.get(0);
                 return error.checkType() + " check failed: " + error.exception().getMessage();
             }
             
             if (requiredErrors.size() == 1) {
-                var error = requiredErrors.getFirst();
+                var error = requiredErrors.get(0);
                 return error.checkType() + " check failed: " + error.exception().getMessage();
             }
             

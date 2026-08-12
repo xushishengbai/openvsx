@@ -161,7 +161,7 @@ public class UserService {
         var issues = validator.validateNamespaceDetails(details);
         if (!issues.isEmpty()) {
             var message = issues.size() == 1
-                    ? issues.getFirst().toString()
+                    ? issues.get(0).toString()
                     : "Multiple issues were found in the extension metadata:\n" + Joiner.on("\n").join(issues);
 
             throw new ErrorResultException(message);

@@ -243,8 +243,8 @@ public class GitleaksRulesService extends JedisPubSub {
 
     private void subscribeLoop() {
         AtomicInteger backoffMs = new AtomicInteger(1000);
-
-        try (var executor = Executors.newSingleThreadScheduledExecutor(new NamedThreadFactory("gitleaks-rules-reconnect"))) {
+        var executor = Executors.newSingleThreadScheduledExecutor(new NamedThreadFactory("gitleaks-rules-reconnect"));
+        try  {
             while (running && !Thread.currentThread().isInterrupted()) {
                 ScheduledFuture<?> resetTask = null;
                 try {
@@ -265,6 +265,8 @@ public class GitleaksRulesService extends JedisPubSub {
                 }
             }
             executor.shutdownNow();
+        } finally {
+            executor.shutdown();
         }
     }
 
@@ -373,7 +375,8 @@ public class GitleaksRulesService extends JedisPubSub {
     }
 
     private String downloadGitleaksToml() throws IOException, InterruptedException {
-        try (HttpClient client = HttpClient.newHttpClient()) {
+        HttpClient client = HttpClient.newHttpClient();
+        try  {
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(GITLEAKS_URL))
                     .GET()
@@ -387,6 +390,8 @@ public class GitleaksRulesService extends JedisPubSub {
                 throw new IOException("Downloaded gitleaks.toml is empty");
             }
             return body;
+        } finally {
+            client = null;
         }
     }
 

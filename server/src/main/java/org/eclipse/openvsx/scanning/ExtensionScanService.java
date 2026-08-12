@@ -143,7 +143,7 @@ public class ExtensionScanService {
 
         // Handle required check errors - block publication
         if (checkResult.hasRequiredCheckError()) {
-            var requiredError = checkResult.getRequiredErrors().getFirst();
+            var requiredError = checkResult.getRequiredErrors().get(0);
             markScanAsErrored(scan, checkResult.getErrorMessage());
             throw new ErrorResultException(checkResult.getErrorMessage(), requiredError.exception());
         }
@@ -363,7 +363,7 @@ public class ExtensionScanService {
         var parts = new java.util.ArrayList<String>();
         for (var entry : messagesByType.entrySet()) {
             var typeFindings = entry.getValue();
-            String userMessage = typeFindings.getFirst().userFacingMessage();
+            String userMessage = typeFindings.get(0).userFacingMessage();
             if (userMessage != null && !userMessage.isBlank()) {
                 parts.add(userMessage);
             }

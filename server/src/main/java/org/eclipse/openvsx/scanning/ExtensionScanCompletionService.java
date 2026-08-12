@@ -379,7 +379,7 @@ public class ExtensionScanCompletionService {
             logger.warn("Cannot create missing scan jobs - no existing jobs to get extensionVersionId from. scanId={}", scanId);
             return;
         }
-        long extensionVersionId = existingJobs.getFirst().getExtensionVersionId();
+        long extensionVersionId = existingJobs.get(0).getExtensionVersionId();
         
         for (String scannerType : missingScannerTypes) {
             try {
@@ -432,7 +432,7 @@ public class ExtensionScanCompletionService {
     private boolean completeExtensionScan(String scanId, List<ScannerJob> jobs) {
         // Get extension version ID from first job
         // All jobs in a scan group scan the same extension version
-        long extensionVersionId = jobs.getFirst().getExtensionVersionId();
+        long extensionVersionId = jobs.get(0).getExtensionVersionId();
         
         // Load extension version entity
         ExtensionVersion extVersion = entityManager.find(ExtensionVersion.class, extensionVersionId);

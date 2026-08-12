@@ -85,7 +85,7 @@ public class VSCodeAPI {
     public ExtensionQueryResult extensionQuery(@RequestBody @Parameter(description = "Parameters of the extension query") ExtensionQueryParam param) {
         var size = 0;
         if(param.filters() != null && !param.filters().isEmpty()) {
-            size = param.filters().getFirst().pageSize();
+            size = param.filters().get(0).pageSize();
         }
         if(size <= 0) {
             size = DEFAULT_PAGE_SIZE;
@@ -351,9 +351,9 @@ public class VSCodeAPI {
         var result = extensionQueryRequestHandler.getResult(param, 1, DEFAULT_PAGE_SIZE);
         var extension = Optional.of(result)
                 .filter(r -> !r.results().isEmpty())
-                .map(r -> r.results().getFirst().extensions())
+                .map(r -> r.results().get(0).extensions())
                 .filter(e -> !e.isEmpty())
-                .map(List::getFirst)
+                .map(e->e.get(0))
                 .orElse(null);
 
         return extension != null

@@ -34,7 +34,7 @@ public class TierService {
     public Optional<Tier> getFreeTier() {
         var freeTiers = repositories.findTiersByTierType(TierType.FREE);
         if (!freeTiers.isEmpty()) {
-            return Optional.of(freeTiers.getFirst());
+            return Optional.of(freeTiers.get(0));
         } else {
             return Optional.empty();
         }
@@ -44,7 +44,7 @@ public class TierService {
     public Optional<Tier> getSafetyTier() {
         var safetyTiers = repositories.findTiersByTierType(TierType.SAFETY);
         if (!safetyTiers.isEmpty()) {
-            return Optional.of(safetyTiers.getFirst());
+            return Optional.of(safetyTiers.get(0));
         } else {
             return Optional.empty();
         }

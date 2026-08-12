@@ -121,9 +121,10 @@ public class RateLimitCacheService extends JedisPubSub {
 
         private void subscribeLoop() {
             AtomicInteger backoffMs = new AtomicInteger(1000);
-            try (var executor = Executors.newSingleThreadScheduledExecutor(
+            var executor = Executors.newSingleThreadScheduledExecutor(
                     new NamedThreadFactory("rate-limit-config-subscriber-reconnect")
-            )) {
+            );
+            try {
                 while (running && !Thread.currentThread().isInterrupted()) {
                     ScheduledFuture<?> resetTask = null;
                     try {
@@ -144,6 +145,8 @@ public class RateLimitCacheService extends JedisPubSub {
                     }
                 }
                 executor.shutdownNow();
+            } finally {
+                executor.shutdown();
             }
         }
 

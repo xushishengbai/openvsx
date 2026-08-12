@@ -206,7 +206,7 @@ public class PublishExtensionVersionHandler {
         var metadataIssues = validator.validateMetadata(extVersion);
         if (!metadataIssues.isEmpty()) {
             if (metadataIssues.size() == 1) {
-                throw new ErrorResultException(metadataIssues.getFirst().toString());
+                throw new ErrorResultException(metadataIssues.get(0).toString());
             }
             throw new ErrorResultException("Multiple issues were found in the extension metadata:\n"
                     + Joiner.on("\n").join(metadataIssues));

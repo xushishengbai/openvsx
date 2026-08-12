@@ -129,7 +129,7 @@ public class StorageUtilService implements IStorageService {
         if (storageTypes.isEmpty())
             return getLocalStorageIfEnabled();
         if (storageTypes.size() == 1)
-            return storageTypes.getFirst();
+            return storageTypes.get(0);
         throw new IllegalStateException("Multiple external storage services are available. Please select a primary service.");
     }
 
